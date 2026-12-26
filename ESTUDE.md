@@ -33,3 +33,9 @@ No fim de `aula.py`, tente acrescentar outra tarefa e concluí-la. Rode o arquiv
 ## Leitura em passos
 
 Baixe [leitor.html](leitor.html) e abra o arquivo no navegador. Faça primeiro o exemplo dos preços. Depois, use **Abrir código** para selecionar a cópia local de [aula.py](aula.py). Você pode parar após 12 linhas e retomar pelo número da linha.
+
+## Comentários verdes no VS Code
+
+Abra [Aulas.code-workspace](Aulas.code-workspace) pelo menu **Arquivo → Abrir Workspace do Arquivo**. A cor, a quebra de linha e o espaçamento só valem nessa janela. O GitHub usa as cores do próprio site.
+
+Para retomar, pressione **Ctrl+G** e informe a linha onde parou. Leia o comentário anterior e tente completar a frase “o valor entrou como ___ e saiu como ___”.

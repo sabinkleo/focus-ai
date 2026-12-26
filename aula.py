@@ -3,6 +3,7 @@
 
 def criar_tarefa(titulo, minutos):
     """Cria uma tarefa pendente depois de conferir os dados básicos."""
+    # strip retira os espaços das pontas. " Ler hoje " vira "Ler hoje", mantendo o espaço interno.
     if not isinstance(titulo, str) or not titulo.strip():
         raise ValueError("O título precisa ser um texto não vazio.")
     if not isinstance(minutos, int) or isinstance(minutos, bool) or minutos <= 0:
@@ -12,11 +13,13 @@ def criar_tarefa(titulo, minutos):
 
 def tarefas_pendentes(tarefas):
     """Devolve apenas tarefas ainda não concluídas, na ordem original."""
+    # Com 2 tarefas, sendo uma feita, o resultado contém só a outra.
     return [tarefa for tarefa in tarefas if not tarefa["feito"]]
 
 
 def concluir_tarefa(tarefas, titulo):
     """Marca como feita a primeira tarefa cujo título corresponde ao pedido."""
+    # Se a lista contém "Ler" e "Pausa", concluir "Pausa" altera só esse item.
     for tarefa in tarefas:
         if tarefa["titulo"] == titulo:
             tarefa["feito"] = True

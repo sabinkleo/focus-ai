@@ -4,15 +4,26 @@
 <title>Código em passos</title>
 <style>
 *{box-sizing:border-box}body{margin:0 auto;max-width:1040px;padding:clamp(16px,4vw,54px);font:17px/1.55 system-ui;background:#10171c;color:#ebefed}header{color:#83e7aa;font:600 13px monospace;letter-spacing:2px}h1{font-size:clamp(30px,5vw,55px);line-height:1.1;margin:16px 0}p{max-width:66ch;color:#c5d1dc}nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}button,label{font:inherit;font-size:15px;background:#23323d;color:inherit;border:1px solid #48616e;padding:9px 14px;border-radius:9px;cursor:pointer}label{color:#10261c;background:#95efb0;font-weight:650}label:focus-within,button:focus-visible{outline:3px solid orange}input[type=file]{width:1px;position:absolute;opacity:0}button:disabled{opacity:.4;cursor:default}main{background:#0b1116;border:1px solid #344652;padding:16px 4px;border-radius:12px;font:15px/1.65 monospace}section{display:flex;white-space:pre-wrap;overflow-wrap:anywhere;padding-right:10px}span{color:#8398a9;text-align:right;flex:0 0 4.4em;padding-right:1.2em;user-select:none}.verde{color:#8ae7a2;background:#10231d;padding-block:4px}strong{color:#ffd184}small{color:#aec4d1;overflow-wrap:anywhere}progress{width:100%;accent-color:#89ecad;height:6px}#nome{overflow-wrap:anywhere}summary{cursor:pointer}details{margin:14px 0}#salto{width:6em;padding:8px;font:inherit}
-</style>
+nav{display:none}html.ativo nav{display:flex}main{overflow-wrap:anywhere}pre{white-space:pre-wrap;padding:12px}html.ativo progress{display:block}progress{display:none}</style>
 <header>01　/　LABORATÓRIO LOCAL</header>
 <h1>Código em passos</h1>
 <p>Leia o verde primeiro. Escolha um valor e siga só esse valor por 12 linhas. Antes de avançar, diga o que mudou.</p>
 <nav><label>Abrir código<input type="file" id="file"></label><button id="demo">Exemplo guiado</button><button id="toggle">Mostrar tudo</button></nav>
 <small>O arquivo fica no navegador. O leitor exibe texto e não executa o código aberto. Evite arquivos de senhas.</small>
-<h2 id="nome"></h2><progress value="1" max="1"></progress>
+<h2 id="nome">Somar com uma condição</h2><progress value="1" max="1"></progress>
 <nav><button id="prev">← Voltar</button><button id="next">Avançar →</button><small id="count" aria-live="polite"></small></nav>
-<main></main>
+<main><pre><b class="verde"># Some apenas os preços até 6.</b>
+precos = [4, 12, 6]
+limite = 6
+total = 0
+
+<b class="verde"># A cada volta, leia um preço.</b>
+for preco in precos:
+    if preco &lt;= limite:
+        total += preco
+
+<b class="verde"># Qual é a soma?</b>
+print(total)</pre></main>
 <nav><button id="more">Próximo trecho ↓</button><input id="salto" aria-label="Linha" type="number" min="1" value="1"><button id="ir">Ir à linha</button></nav>
 <details><summary>Esqueci o que estava lendo</summary><p><strong>Variável</strong> é um nome ligado a um valor. <strong>if</strong> faz uma pergunta. <strong>for</strong> repete um bloco. <strong>return</strong> termina uma função e entrega um resultado. <strong>assert</strong> verifica uma previsão.</p></details>
 <details><summary>Confira a resposta do exemplo</summary><p>O primeiro preço, 4, cabe no limite. O segundo, 12, fica de fora. O terceiro, 6, entra. O total percorre 0 → 4 → 4 → 10. Com limite 4, só o primeiro entra.</p></details>
@@ -70,4 +81,5 @@ $('#toggle').onclick=()=>{all=!all;render()}
 $('#demo').onclick=()=>openText('Somar com uma condição',exemplo)
 $('#file').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>3000000)return alert('Escolha um arquivo de texto de até 3 MB.');const s=await f.text();if(s.includes('\0'))return alert('Escolha código em texto simples.');openText(f.name,s)}
 $('#demo').click()
+document.documentElement.classList.add('ativo')
 </script></html>
