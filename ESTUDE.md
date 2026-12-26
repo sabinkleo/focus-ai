@@ -39,3 +39,45 @@ Baixe [leitor.html](leitor.html) e abra o arquivo no navegador. Faça primeiro o
 Abra [Aulas.code-workspace](Aulas.code-workspace) pelo menu **Arquivo → Abrir Workspace do Arquivo**. A cor, a quebra de linha e o espaçamento só valem nessa janela. O GitHub usa as cores do próprio site.
 
 Para retomar, pressione **Ctrl+G** e informe a linha onde parou. Leia o comentário anterior e tente completar a frase “o valor entrou como ___ e saiu como ___”.
+
+## Laboratório de bolso · 01/15
+
+O que fica na lista? Leia primeiro os comentários. Cubra a última linha e tente prever o que o programa vai mostrar.
+
+```python
+# False significa que falta fazer.
+feitas = [True, False]
+pendentes = []
+for feita in feitas:
+    # not inverte o valor.
+    if not feita:
+        pendentes.append(feita)
+print(len(pendentes))
+```
+
+<details>
+<summary>Seguir um valor por vez</summary>
+
+- **Linha 3** · `pendentes = []` — A lista começa vazia. Os colchetes guardam itens em ordem.
+- **Linha 6** · `not True → False` — A primeira tarefa já foi feita. Pule o append.
+- **Linha 7** · `pendentes = [False]` — A segunda está pendente. append acrescenta o valor à lista.
+- **Linha 8** · `len → 1` — len conta itens. Até um item com valor False ocupa uma posição.
+
+</details>
+
+### Troque os dados
+
+Em [False, True, False], True indica tarefa feita. Quantas ficam pendentes?
+
+- **A** · `1`
+- **B** · `2`
+- **C** · `3`
+
+<details>
+<summary>Conferir a resposta</summary>
+
+**B** · A primeira e a última têm valor False. O filtro guarda as duas e pula a tarefa do meio.
+
+</details>
+
+**Para retomar** · Teste cada valor com not feita.
