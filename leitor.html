@@ -1,0 +1,73 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'">
+<title>Código em passos</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1040px;padding:clamp(16px,4vw,54px);font:17px/1.55 system-ui;background:#10171c;color:#ebefed}header{color:#83e7aa;font:600 13px monospace;letter-spacing:2px}h1{font-size:clamp(30px,5vw,55px);line-height:1.1;margin:16px 0}p{max-width:66ch;color:#c5d1dc}nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}button,label{font:inherit;font-size:15px;background:#23323d;color:inherit;border:1px solid #48616e;padding:9px 14px;border-radius:9px;cursor:pointer}label{color:#10261c;background:#95efb0;font-weight:650}label:focus-within,button:focus-visible{outline:3px solid orange}input[type=file]{width:1px;position:absolute;opacity:0}button:disabled{opacity:.4;cursor:default}main{background:#0b1116;border:1px solid #344652;padding:16px 4px;border-radius:12px;font:15px/1.65 monospace}section{display:flex;white-space:pre-wrap;overflow-wrap:anywhere;padding-right:10px}span{color:#8398a9;text-align:right;flex:0 0 4.4em;padding-right:1.2em;user-select:none}.verde{color:#8ae7a2;background:#10231d;padding-block:4px}strong{color:#ffd184}small{color:#aec4d1;overflow-wrap:anywhere}progress{width:100%;accent-color:#89ecad;height:6px}#nome{overflow-wrap:anywhere}summary{cursor:pointer}details{margin:14px 0}#salto{width:6em;padding:8px;font:inherit}
+</style>
+<header>01　/　LABORATÓRIO LOCAL</header>
+<h1>Código em passos</h1>
+<p>Leia o verde primeiro. Escolha um valor e siga só esse valor por 12 linhas. Antes de avançar, diga o que mudou.</p>
+<nav><label>Abrir código<input type="file" id="file"></label><button id="demo">Exemplo guiado</button><button id="toggle">Mostrar tudo</button></nav>
+<small>O arquivo fica no navegador. O leitor exibe texto e não executa o código aberto. Evite arquivos de senhas.</small>
+<h2 id="nome"></h2><progress value="1" max="1"></progress>
+<nav><button id="prev">← Voltar</button><button id="next">Avançar →</button><small id="count" aria-live="polite"></small></nav>
+<main></main>
+<nav><button id="more">Próximo trecho ↓</button><input id="salto" aria-label="Linha" type="number" min="1" value="1"><button id="ir">Ir à linha</button></nav>
+<details><summary>Esqueci o que estava lendo</summary><p><strong>Variável</strong> é um nome ligado a um valor. <strong>if</strong> faz uma pergunta. <strong>for</strong> repete um bloco. <strong>return</strong> termina uma função e entrega um resultado. <strong>assert</strong> verifica uma previsão.</p></details>
+<details><summary>Confira a resposta do exemplo</summary><p>O primeiro preço, 4, cabe no limite. O segundo, 12, fica de fora. O terceiro, 6, entra. O total percorre 0 → 4 → 4 → 10. Com limite 4, só o primeiro entra.</p></details>
+<script>
+const $=q=>document.querySelector(q),exemplo=`# Vamos somar apenas os preços até 6.
+precos = [4, 12, 6]
+limite = 6
+total = 0
+
+# Na primeira volta, preco vale 4.
+for preco in precos:
+    # O símbolo <= inclui o próprio limite.
+    if preco <= limite:
+        total += preco
+
+# Pare aqui. Quanto vale total?
+print(total)
+# assert interrompe o teste se a previsão estiver errada.
+assert total == 10`;
+let lines=[],start=0,all=false;
+function openText(name,s){
+ // Texto HTML fica visível como texto, sem criar elementos do arquivo escolhido.
+ if (/\.html?$/i.test(name)) s=s.replace(/>(?=<)/g,'>\n')
+ lines=s.replace(/\r/g,'').split('\n');start=0;all=false;$('#nome').textContent=name;$('#salto').max=lines.length;render()
+}
+function row(num,str,green){
+ const node=document.createElement('section'),line=document.createElement('span')
+ line.textContent=num;node.append(line,document.createTextNode(str||' '));if(green)node.className='verde';$('main').append(node)
+}
+function render(){
+ const a=all?0:start,b=all?lines.length:Math.min(a+12,lines.length)
+ $('main').replaceChildren()
+ for(let i=a;i<b;i++){
+ const line=lines[i],s=line.trimStart(),green=/^(#(?!include|define|pragma)|\/\/|\/\*|<!--|-- |REM )/.test(s)
+ if(!green&&/\.html?$/i.test($('#nome').textContent)){
+ const title=s.match(/^<title[^>]*>([^<]+)/i)
+ if(title)row('→','A aba recebe o título “'+title[1].slice(0,80)+'”. Compare com o primeiro título dentro de body.',true)
+ if(/^<link .*stylesheet/i.test(s))row('→','O navegador lê o arquivo CSS indicado em href para dar aparência a esta página.',true)
+ if(/^<script.* src=/i.test(s))row('→','O endereço em src aponta para o arquivo que acrescenta comportamento à página.',true)
+ if(/^<button[ >]/i.test(s))row('→','O botão é a parte visível. Procure no JavaScript o evento click ou o envio do formulário.',true)
+ if(/^<a .*href=/i.test(s))row('→','Qual é o destino? O atributo href guarda o endereço e o texto entre as tags é o rótulo.',true)
+ }
+ if(!green&&i===0&&/^<!doctype html/i.test(s))row('→','Leia o título da aba em <title>. O conteúdo que aparece na tela costuma ficar em <body>.',true)
+ if(!green&&i===0&&/\.json$/i.test($('#nome').textContent))row('→','Chaves agrupam pares de nome e valor. Colchetes agrupam itens em ordem. Conte os itens do primeiro nível.',true)
+ if(!green&&/^(async )?def \w+\(/.test(s)&&!lines[i-1]?.trim().startsWith('#'))row('→','Ao chamar '+s.split('def ')[1].split('(')[0]+', acompanhe os valores que entram pelos parênteses.',true)
+ row(i+1,line,green)
+ }
+ $('#count').textContent=(a+1)+'–'+b+' de '+lines.length;$('#prev').disabled=a===0;$('#next').disabled=$('#more').disabled=b===lines.length
+ $('progress').max=lines.length;$('progress').value=b;$('#toggle').textContent=all?'Voltar aos trechos':'Mostrar tudo';$('#salto').value=a+1
+}
+$('#prev').onclick=()=>{start=Math.max(start-12,0);render()}
+$('#next').onclick=$('#more').onclick=()=>{start+=12;render();$('#prev').scrollIntoView({block:'nearest'})}
+$('#ir').onclick=()=>{if($('#salto').value&&$('#salto').checkValidity()){start=Number($('#salto').value)-1;all=false;render()}}
+$('#toggle').onclick=()=>{all=!all;render()}
+$('#demo').onclick=()=>openText('Somar com uma condição',exemplo)
+$('#file').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>3000000)return alert('Escolha um arquivo de texto de até 3 MB.');const s=await f.text();if(s.includes('\0'))return alert('Escolha código em texto simples.');openText(f.name,s)}
+$('#demo').click()
+</script></html>

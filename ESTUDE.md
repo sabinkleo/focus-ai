@@ -29,3 +29,7 @@ tarefas = [criar_tarefa("Ler", 15), criar_tarefa("Pausa", 5)]
 ## 4. Experimente
 
 No fim de `aula.py`, tente acrescentar outra tarefa e concluí-la. Rode o arquivo novamente. Os `assert` são testes: se uma expectativa falhar, Python mostra um erro no ponto correspondente.
+
+## Leitura em passos
+
+Baixe [leitor.html](leitor.html) e abra o arquivo no navegador. Faça primeiro o exemplo dos preços. Depois, use **Abrir código** para selecionar a cópia local de [aula.py](aula.py). Você pode parar após 12 linhas e retomar pelo número da linha.
